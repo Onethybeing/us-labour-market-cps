@@ -49,6 +49,21 @@ and Social Sciences, IIT Kharagpur.
 | Heckman selection, women (rho) | {R['heck_rho_women']:.2f} (positive selection into work) |
 | Hypotheses supported at 5% | {', '.join(R['hypotheses_supported'])} |
 
+## Selected results
+
+| | |
+|---|---|
+| ![Participation by age and sex](results/figures/fig01_lfp_by_age_sex.png) | ![Participation by children and marital status](results/figures/fig04_lfp_by_children.png) |
+| ![Participation AMEs](results/figures/fig08_lfp_ame.png) | ![Child effect by year](results/figures/fig10_child_effect_by_year.png) |
+
+![Oaxaca-Blinder decomposition](results/figures/fig12_oaxaca.png)
+
+![Distribution of the gap (RIF and quantile regression)](results/figures/fig14_distribution.png)
+
+![Robustness of the adjusted gap](results/figures/fig15_robustness_gap.png)
+
+All 15 figures are in [results/figures](results/figures).
+
 ## Methods
 
 1. Sample construction from the raw Census files; own children from the PEPAR1/PEPAR2 parent pointers
