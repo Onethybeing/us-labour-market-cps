@@ -8,11 +8,11 @@
 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
 0.00s - to python to disable frozen modules.
 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
-[    1.8s] loaded (954018, 72) CPI {2018: 251.0995, 2019: 255.65258333333333, 2020: 258.85575, 2021: 270.97341666666665, 2022: 292.62641666666667, 2023: 304.70300000000003, 2024: 313.6981666666667, 2025: 321.9619090909091}
-[    4.4s] LJCW codes {0: 340856, 1: 462693, 2: 21182, 3: 32002, 4: 38887, 5: 22233, 6: 35728, 7: 437}
-[    4.4s] WEMOCG codes {1: 75100, 2: 33035, 3: 21170, 4: 12202, 5: 6765, 6: 10863, 7: 7009, 8: 38027, 9: 12330, 10: 37411, 11: 19430, 12: 12070, 13: 33234, 14: 23417, 15: 16895, 16: 55250, 17: 62761, 18: 5162, 19: 33406, 20: 18797, 21: 31696, 22: 44075, 23: 3057, 24: 340856}
-[    4.4s] WEMIND codes {1: 10659, 2: 3495, 3: 44997, 4: 56415, 5: 75316, 6: 35450, 7: 10230, 8: 38968, 9: 74047, 10: 142279, 11: 56656, 12: 29057, 13: 32536, 14: 3057, 15: 340856}
-[    4.4s] I_ERNVAL codes {0: 688833, 1: 47842, 2: 22445, 3: 34349, 4: 19870, 5: 6658, 6: 5711, 9: 128310}
+[    2.2s] loaded (954018, 72) CPI {2018: 251.0995, 2019: 255.65258333333333, 2020: 258.85575, 2021: 270.97341666666665, 2022: 292.62641666666667, 2023: 304.70300000000003, 2024: 313.6981666666667, 2025: 321.9619090909091}
+[    4.8s] LJCW codes {0: 340856, 1: 462693, 2: 21182, 3: 32002, 4: 38887, 5: 22233, 6: 35728, 7: 437}
+[    4.8s] WEMOCG codes {1: 75100, 2: 33035, 3: 21170, 4: 12202, 5: 6765, 6: 10863, 7: 7009, 8: 38027, 9: 12330, 10: 37411, 11: 19430, 12: 12070, 13: 33234, 14: 23417, 15: 16895, 16: 55250, 17: 62761, 18: 5162, 19: 33406, 20: 18797, 21: 31696, 22: 44075, 23: 3057, 24: 340856}
+[    4.8s] WEMIND codes {1: 10659, 2: 3495, 3: 44997, 4: 56415, 5: 75316, 6: 35450, 7: 10230, 8: 38968, 9: 74047, 10: 142279, 11: 56656, 12: 29057, 13: 32536, 14: 3057, 15: 340856}
+[    4.8s] I_ERNVAL codes {0: 688833, 1: 47842, 2: 22445, 3: 34349, 4: 19870, 5: 6658, 6: 5711, 9: 128310}
                                                                              Step  Observations
 0                                              Persons aged 16+ in ASEC 2019-2026        954018
 1                                                                      Aged 25-64        616096
@@ -21,60 +21,60 @@
 4                 Wage and salary workers with positive earnings, weeks and hours        443471
 5  Wage sample after trimming (below half the federal minimum, above 99.5th pct.)        438095
 6              Wage sample with a civilian occupation and industry of longest job        437720
-[   20.8s] figure fig01_lfp_by_age_sex
-[   22.1s] figure fig02_lfp_unemp_by_year
-[   22.9s] figure fig03_lfp_by_educ_sex
-[   24.1s] figure fig04_lfp_by_children
-[   25.6s] figure fig05_wage_density
-[   26.5s] figure fig06_age_earnings
-[   27.4s] figure fig07_correlation
-[   82.4s] LFP Men probit done
-[  104.6s] LFP Men logit done
-[  153.1s] LFP Women probit done
-[  176.5s] LFP Women logit done
-[  284.9s] figure fig08_lfp_ame
-[  285.2s] figure fig09_roc
-[  289.2s] figure fig10_child_effect_by_year
-[  290.4s] wage M1 Mincer R2 0.209
-[  291.6s] wage M2 + female, demographics R2 0.274
-[  295.3s] wage M3 + hours, occupation, industry R2 0.372
-[  303.2s] wage M4 M3 + state FE R2 0.377
-[  313.2s] figure fig11_returns_gap_by_year
-[  326.7s] heckman Men 0
-[  358.2s] heckman Men 20
-[  390.5s] heckman Men 40
-[  423.9s] heckman Men 60
-[  456.2s] heckman Men 80
-[  487.3s] heckman Men imr -0.6860708456781673 rho -1.0051463578101592
-[  500.8s] heckman Women 0
-[  534.7s] heckman Women 20
-[  569.3s] heckman Women 40
-[  603.4s] heckman Women 60
-[  637.3s] heckman Women 80
-[  669.1s] heckman Women imr 0.6229413884495376 rho 0.902212553880834
-[  782.0s] oaxaca S1 Human capital {'gap': np.float64(0.1703), 'explained': np.float64(-0.0653), 'unexplained': np.float64(0.2356)}
-[ 1028.7s] oaxaca S2 + demographics {'gap': np.float64(0.1703), 'explained': np.float64(-0.0576), 'unexplained': np.float64(0.2279)}
-[ 1718.5s] oaxaca S3 + hours, occupation, industry {'gap': np.float64(0.1703), 'explained': np.float64(0.0071), 'unexplained': np.float64(0.1632)}
-[ 1733.8s] figure fig12_oaxaca
-[ 1734.1s] figure fig13_oaxaca_by_year
-[ 1834.6s] RIF 0.1 0.1508 0.1078
-[ 1934.6s] RIF 0.25 0.1499 0.1159
-[ 2033.2s] RIF 0.5 0.1578 0.1353
-[ 2130.2s] RIF 0.75 0.187 0.1688
-[ 2226.7s] RIF 0.9 0.2116 0.2237
-[ 2242.6s] QR 0.1 -0.1419
-[ 2259.5s] QR 0.2 -0.1429
-[ 2275.3s] QR 0.3 -0.15
-[ 2292.0s] QR 0.4 -0.1581
-[ 2306.8s] QR 0.5 -0.1632
-[ 2325.5s] QR 0.6 -0.1691
-[ 2341.0s] QR 0.7 -0.178
-[ 2357.5s] QR 0.8 -0.1903
-[ 2373.6s] QR 0.9 -0.2131
-[ 2374.9s] figure fig14_distribution
-[ 2409.7s] figure fig15_robustness_gap
-[ 2510.5s] LFP robustness Men
-[ 2597.8s] LFP robustness Women
+[   23.7s] figure fig01_lfp_by_age_sex
+[   25.1s] figure fig02_lfp_unemp_by_year
+[   26.1s] figure fig03_lfp_by_educ_sex
+[   27.5s] figure fig04_lfp_by_children
+[   29.1s] figure fig05_wage_density
+[   30.5s] figure fig06_age_earnings
+[   31.5s] figure fig07_correlation
+[   89.7s] LFP Men probit done
+[  113.8s] LFP Men logit done
+[  167.4s] LFP Women probit done
+[  193.3s] LFP Women logit done
+[  313.8s] figure fig08_lfp_ame
+[  314.1s] figure fig09_roc
+[  318.9s] figure fig10_child_effect_by_year
+[  320.3s] wage M1 Mincer R2 0.209
+[  322.0s] wage M2 + female, demographics R2 0.274
+[  326.0s] wage M3 + hours, occupation, industry R2 0.372
+[  335.6s] wage M4 M3 + state FE R2 0.377
+[  347.0s] figure fig11_returns_gap_by_year
+[  362.4s] heckman Men 0
+[  403.9s] heckman Men 20
+[  444.2s] heckman Men 40
+[  485.8s] heckman Men 60
+[  526.3s] heckman Men 80
+[  566.4s] heckman Men imr -0.6860708456781673 rho -1.0051463578101592
+[  581.3s] heckman Women 0
+[  627.3s] heckman Women 20
+[  671.8s] heckman Women 40
+[  714.9s] heckman Women 60
+[  758.3s] heckman Women 80
+[  799.3s] heckman Women imr 0.6229413884495376 rho 0.902212553880834
+[  929.2s] oaxaca S1 Human capital {'gap': np.float64(0.1703), 'explained': np.float64(-0.0653), 'unexplained': np.float64(0.2356)}
+[ 1212.6s] oaxaca S2 + demographics {'gap': np.float64(0.1703), 'explained': np.float64(-0.0576), 'unexplained': np.float64(0.2279)}
+[ 2111.7s] oaxaca S3 + hours, occupation, industry {'gap': np.float64(0.1703), 'explained': np.float64(0.0071), 'unexplained': np.float64(0.1632)}
+[ 2128.6s] figure fig12_oaxaca
+[ 2128.9s] figure fig13_oaxaca_by_year
+[ 2247.4s] RIF 0.1 0.1508 0.1078
+[ 2363.6s] RIF 0.25 0.1499 0.1159
+[ 2480.2s] RIF 0.5 0.1578 0.1353
+[ 2596.4s] RIF 0.75 0.187 0.1688
+[ 2713.1s] RIF 0.9 0.2116 0.2237
+[ 2730.1s] QR 0.1 -0.1419
+[ 2748.2s] QR 0.2 -0.1429
+[ 2765.1s] QR 0.3 -0.15
+[ 2782.8s] QR 0.4 -0.1581
+[ 2797.8s] QR 0.5 -0.1632
+[ 2817.1s] QR 0.6 -0.1691
+[ 2833.2s] QR 0.7 -0.178
+[ 2850.1s] QR 0.8 -0.1903
+[ 2867.1s] QR 0.9 -0.2131
+[ 2868.4s] figure fig14_distribution
+[ 2906.6s] figure fig15_robustness_gap
+[ 3013.6s] LFP robustness Men
+[ 3104.6s] LFP robustness Women
   Hypothesis                                                 Statement                          Test statistic  Estimate             p  Direction as expected  Supported at 5%
 0         H1                Women participate less than comparable men             Pooled probit AME of female -0.121989  0.000000e+00                   True             True
 1        H2a               Young children lower mothers' participation          AME of children under 6, women -0.081606  0.000000e+00                   True             True
@@ -85,13 +85,13 @@
 6         H6                  A gender wage gap remains after controls           Unexplained OB component (S3)  0.163163  0.000000e+00                   True             True
 7         H7  The unexplained gap is larger at the top (glass ceiling)          RIF unexplained, q90 minus q10  0.115937  1.375434e-54                   True             True
 8         H8     Selection into work matters for women's wage equation              Inverse Mills ratio, women  0.622941  0.000000e+00                   True             True
-[ 2598.8s] DONE {"n_lfp": 612667, "n_wage": 437720, "ob_gap": 0.17027641415636907, "ob_unexpl_s3": 0.16316294034325834, "ret_school_m2": 0.10047675973437464, "hypotheses_supported": ["H1", "H2a", "H2b", "H3", "H4", "H5", "H6", "H7", "H8"]}
-[ 2598.9s] saved executed notebook from /kaggle/working/__notebook__.ipynb
+[ 3105.7s] DONE {"n_lfp": 612667, "n_wage": 437720, "ob_gap": 0.17027641415636907, "ob_unexpl_s3": 0.16316294034325834, "ret_school_m2": 0.10047675973437464, "hypotheses_supported": ["H1", "H2a", "H2b", "H3", "H4", "H5", "H6", "H7", "H8"]}
+[ 3105.7s] saved executed notebook from /kaggle/working/__notebook__.ipynb
 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
   cells[i][c] = re.sub('\\\\\|', '|', cell)
 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
   text = re.sub(r'_', '\_', text) # Escape underscores in display text
 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
-[NbConvertApp] Writing 89488 bytes to __notebook__.ipynb
+[NbConvertApp] Writing 89573 bytes to __notebook__.ipynb
 [NbConvertApp] Converting notebook __notebook__.ipynb to html
-[NbConvertApp] Writing 689232 bytes to __results__.html
+[NbConvertApp] Writing 689957 bytes to __results__.html

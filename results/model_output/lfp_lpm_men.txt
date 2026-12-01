@@ -4,7 +4,7 @@ Dep. Variable:                    lfp   R-squared:                       0.208
 Model:                            WLS   Adj. R-squared:                  0.208
 Method:                 Least Squares   F-statistic:                     1292.
 Date:                Tue, 01 Dec 2026   Prob (F-statistic):               0.00
-Time:                        17:38:37   Log-Likelihood:            -1.2114e+05
+Time:                        19:12:55   Log-Likelihood:            -1.2114e+05
 No. Observations:              293906   AIC:                         2.423e+05
 Df Residuals:                  293877   BIC:                         2.426e+05
 Df Model:                          28                                         

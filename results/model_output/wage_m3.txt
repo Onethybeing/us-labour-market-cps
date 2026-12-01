@@ -4,7 +4,7 @@ Dep. Variable:                    lnw   R-squared:                       0.372
 Model:                            WLS   Adj. R-squared:                  0.372
 Method:                 Least Squares   F-statistic:                -7.376e+12
 Date:                Tue, 01 Dec 2026   Prob (F-statistic):               1.00
-Time:                        17:41:46   Log-Likelihood:            -3.8786e+05
+Time:                        19:16:25   Log-Likelihood:            -3.8786e+05
 No. Observations:              437720   AIC:                         7.758e+05
 Df Residuals:                  437661   BIC:                         7.765e+05
 Df Model:                          58                                         

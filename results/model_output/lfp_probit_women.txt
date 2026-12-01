@@ -6,7 +6,7 @@ Model Family:                Binomial   Df Model:                           28
 Link Function:                 Probit   Scale:                          1.0000
 Method:                          IRLS   Log-Likelihood:            -1.6219e+05
 Date:                Tue, 01 Dec 2026   Deviance:                   3.2437e+05
-Time:                        17:39:24   Pearson chi2:                 3.18e+05
+Time:                        19:13:47   Pearson chi2:                 3.18e+05
 No. Iterations:                     6   Pseudo R-squ. (CS):             0.1369
 Covariance Type:              cluster                                         
 ================================================================================

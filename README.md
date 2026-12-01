@@ -78,7 +78,7 @@ scripts/make_readme.py  writes this README from results.json
 ```bash
 pip install -r requirements.txt
 python kaggle/data/make_data.py && kaggle kernels push -p kaggle/data        # data -> Kaggle output
-python kaggle/main/make_main.py full && kaggle kernels push -p kaggle/main    # analysis (about 43 min)
+python kaggle/main/make_main.py full && kaggle kernels push -p kaggle/main    # analysis (about 52 min)
 bash kaggle/fetch_run.sh cps-labour-market-full                               # download results
 python report/build_report.py && python scripts/make_readme.py
 ```
