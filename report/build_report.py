@@ -119,17 +119,17 @@ c12 = ParagraphStyle("c12", fontName="TNR", fontSize=12, leading=16, alignment=T
 st = B.story
 st += [Spacer(1, FRAME_H * 0.22), Paragraph(TITLE.upper(), title_style), Spacer(1, 60)]
 st += [Paragraph(a, name_style) for a in AUTHORS]
-st += [Spacer(1, 30), Paragraph(f"Report submitted to {SUP}", c12), Paragraph(DEPT, c12),
-       Paragraph("Indian Institute of Technology, Kharagpur", c12)]
+st += [Spacer(1, FRAME_H * 0.3), Paragraph(f"Report submitted to {SUP}", c12), Paragraph(DEPT, c12),
+       Paragraph("Indian Institute of Technology, Kharagpur", c12), Paragraph(MONTH, c12)]
 st += [PageBreak(), SetNumbering("roman"), HidePageNumber(), Spacer(1, 10), Paragraph(TITLE.upper(), title_style), Spacer(1, 26),
        Paragraph("Report submitted to", bi12), Spacer(1, 4), Paragraph(SUP, b14), Paragraph(DEPT, c12),
        Paragraph("Indian Institute of Technology, Kharagpur", c12), Spacer(1, 14),
        Paragraph("as the secondary-data research project of the econometrics laboratory", c12), Spacer(1, 14),
        Paragraph("by", bi12), Spacer(1, 8)]
 st += [Paragraph(a, b14) for a in AUTHORS]
-st += [Spacer(1, 26), Image(os.path.join(HERE, "assets", "iitkgp_logo.jpg"), width=3.2 * 28.35, height=3.2 * 28.35 * 535 / 474),
-       Spacer(1, 18), Paragraph(DEPT.upper(), b14), Paragraph("INDIAN INSTITUTE OF TECHNOLOGY, KHARAGPUR", b14), Spacer(1, 6),
-       Paragraph(MONTH, b14), Spacer(1, 26), Paragraph("© 2026 the authors. All rights reserved.", c12)]
+st += [Spacer(1, 48), Image(os.path.join(HERE, "assets", "iitkgp_logo.jpg"), width=3.2 * 28.35, height=3.2 * 28.35 * 535 / 474),
+       Spacer(1, 30), Paragraph(DEPT.upper(), b14), Paragraph("INDIAN INSTITUTE OF TECHNOLOGY, KHARAGPUR", b14), Spacer(1, 6),
+       Paragraph(MONTH, b14), Spacer(1, 40), Paragraph("© 2026 the authors. All rights reserved.", c12)]
 
 
 def front_heading(text):
@@ -189,8 +189,8 @@ toc_styles = [ParagraphStyle("toc0", fontName="TNR-B", fontSize=10.2, leading=11
 TOCPAD = TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
                      ("TOPPADDING", (0, 0), (-1, -1), 0.4), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.4)])
 toc = ListOf("TOCEntry", levelStyles=toc_styles, dotsMinLevel=0, tableStyle=TOCPAD)
-lof = ListOf("LOFEntry", levelStyles=[ParagraphStyle("lof", fontName="TNR", fontSize=9.8, leading=11.6, leftIndent=0)], dotsMinLevel=0, tableStyle=TOCPAD)
-lot = ListOf("LOTEntry", levelStyles=[ParagraphStyle("lot", fontName="TNR", fontSize=9.8, leading=11.6, leftIndent=0)], dotsMinLevel=0, tableStyle=TOCPAD)
+lof = ListOf("LOFEntry", levelStyles=[ParagraphStyle("lof", fontName="TNR", fontSize=10, leading=12.6, leftIndent=0)], dotsMinLevel=0, tableStyle=TOCPAD)
+lot = ListOf("LOTEntry", levelStyles=[ParagraphStyle("lot", fontName="TNR", fontSize=10, leading=12.6, leftIndent=0)], dotsMinLevel=0, tableStyle=TOCPAD)
 st += [PageBreak(), Paragraph("CONTENTS", S["front_title"]), toc]
 st += [PageBreak(), front_heading("LIST OF FIGURES"), lof]
 st += [CondPageBreak(FRAME_H * 0.25), Spacer(1, 10), front_heading("LIST OF TABLES"), lot]
@@ -201,7 +201,9 @@ abbr = [("AME", "Average marginal effect"), ("ASEC", "Annual Social and Economic
         ("IMR", "Inverse Mills ratio"), ("LFP", "Labour-force participation"), ("LPM", "Linear probability model"),
         ("OB", "Oaxaca-Blinder decomposition"), ("OLS / WLS", "Ordinary / weighted least squares"),
         ("pp", "Percentage points"), ("QR", "Quantile regression"), ("RIF", "Recentred influence function"),
-        ("VIF", "Variance inflation factor")]
+        ("VIF", "Variance inflation factor"), ("M1-M4", "Mincer wage specifications (M1 schooling and experience; M2 + female and demographics; M3 + part time, occupation, industry; M4 M3 + state effects)"),
+        ("S1-S3", "Oaxaca-Blinder specifications (S1 human capital; S2 + demographics; S3 + part time, occupation, industry)"),
+        ("H1-H8", "Hypotheses tested (Table 1.1); H2a and H2b split the young-children hypothesis by sex")]
 sym = [("y<sub>i</sub>", "participation indicator (1 = employed or unemployed in March)"),
        ("ln w<sub>i</sub>", "log real hourly wage (2025 dollars)"), ("S<sub>i</sub>, X<sub>i</sub>", "years of schooling, potential experience"),
        ("Φ(·), φ(·)", "standard normal CDF and density"), ("β, γ", "outcome and selection equation coefficients"),
