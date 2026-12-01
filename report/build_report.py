@@ -456,8 +456,9 @@ B.p("Participation rises steeply with education for both sexes (Figure 3.3), and
 B.figure(fig("fig03_lfp_by_educ_sex"), "Labour-force participation by education and sex.", "fig_educ", width=0.86)
 B.figure(fig("fig04_lfp_by_children"), "Labour-force participation by number of own children under 6, marital status and sex.", "fig_kids")
 B.p("The wage distributions of men and women (Figure 3.5) overlap heavily, but women's is shifted to the left, and the "
-    "distance between them is larger in the upper half. Age-earnings profiles (Figure 3.6) are concave for all groups; the "
-    "gender gap opens in the thirties and is widest among graduates.")
+    "distance between them is larger in the upper half. Age-earnings profiles (Figure 3.6) are concave for all groups. "
+    "The gender gap is already visible at ages 25-29 and widens with age; after about age 40 it is larger among workers "
+    "with a bachelor's degree than among those without.")
 B.figure(fig("fig05_wage_density"), "Kernel density of log real hourly wages by sex (weighted).", "fig_dens", width=0.82)
 B.figure(fig("fig06_age_earnings"), "Age-earnings profiles: geometric mean real hourly wage by age, sex and degree (3-year moving average).", "fig_ae", width=0.82)
 B.p(f"The correlation matrix (Figure 3.7) shows no strong linear dependence among the regressors; the largest variance "
@@ -788,7 +789,7 @@ B.p(("All nine hypotheses are" if nsup == 9 else f"{WORDS[nsup]} of the nine hyp
     + ("" if nsup == 9 else " Hypotheses " + ", ".join(h for h in HYP.index if not sup(h)) + " are not supported."))
 
 # ================================================================================================ Chapter 6
-B.chapter("Discussion")
+B.chapter("Discussion", newpage=False)
 B.section("Interpretation")
 B.p("The participation results describe a labour market in which gender differences are now concentrated in one group: "
     "parents of young children. Without young children, the participation gap between comparable men and women is modest, "
@@ -827,7 +828,7 @@ B.bullets([
     "during the pandemic."])
 
 # ================================================================================================ Chapter 7
-B.chapter("Conclusion and Future Scope")
+B.chapter("Conclusion and Future Scope", newpage=False)
 B.p(f"Using {n0(R['n_lfp'])} working-age adults and {n0(R['n_wage'])} wage and salary workers from eight waves of the CPS ASEC, "
     f"this report finds that (i) women are {lp(-R['ame_female_pooled'])} points less likely to participate than comparable men, "
     f"a gap driven by young children ({pp(R['ame_kids_u6_women'])} per child for mothers, {pp(R['ame_kids_u6_men'])} for "
@@ -857,10 +858,13 @@ unused = sorted(set(REFS) - set(c.order))
 
 # ================================================================================================ Appendix A
 B.appendix = "A"
-B.chapter("Appendix A: Additional Tables", numbered=False)
+B.chapter("Appendix A: Additional Tables", numbered=False, newpage=False)
 B.p("Table A.1 gives the logit and LPM marginal effects that complement the probit results of Table 5.2. Table A.2 compares "
     "key participation effects across models and samples, Table A.3 the education-dummy wage equation, and Table A.4 the "
-    "variance inflation factors. Full model summaries are in results/model_output of the repository " + c("repo") + ".")
+    "variance inflation factors. Tables A.5-A.9 give the year-by-year participation and unemployment rates, the child effect "
+    "by year, the quantile regressions, the decomposition by income year and the returns to schooling and gender gaps by "
+    "income year that underlie Figures 3.2, 5.3, 5.7, 5.6 and 5.4. Full model summaries are in results/model_output of the "
+    "repository " + c("repo") + ".")
 rows = [["Variable", "Men logit", "Men LPM", "Women logit", "Women LPM"]]
 for v in SHOW:
     row = [LABEL[v]]
@@ -868,7 +872,7 @@ for v in SHOW:
         for m in ("logit", "lpm"):
             a = ame(sx, v, m); row.append(f"{sgn(a.AME)}{stars(a.p)}")
     rows.append(row)
-B.table(rows, "Logit AMEs and LPM coefficients for participation.", "tab_a1", col_widths=[2.6, 1, 1, 1, 1])
+B.table(rows, "Logit AMEs and LPM coefficients for participation.", "tab_a1", col_widths=[2.6, 1, 1, 1, 1], font_size=8)
 rows = [["Sex", "Model / sample", "Children <6", "Children 6-17", "Married", "Bachelor's", "Advanced", "< High school", "Disability"]]
 for r in rl.itertuples():
     rows.append([r.Sex, r.Check] + [sgn(x) for x in (r.kids_u6, r.kids_6_17, r.married, r.ba, r.adv, r.lt_hs, r.disabled)])
@@ -882,6 +886,28 @@ B.table(rows, "Wage equation with education dummies (base: high-school graduate;
 vif = T["vif_lfp"]
 rows = [["Variable", "VIF"]] + [[LABEL.get(r.Variable, r.Variable), f2(r.VIF)] for r in vif.itertuples()]
 B.table(rows, "Variance inflation factors, women's participation model.", "tab_a4", col_widths=[3, 1])
+rows = [["Survey year", "LFP men", "LFP women", "Unemployment men", "Unemployment women"]]
+for y in YEARS:
+    rows.append([y, pc(ly(0, y)), pc(ly(1, y)), pc(uy(0, y)), pc(uy(1, y))])
+B.table(rows, "Labour-force participation and unemployment rate by survey year and sex, ages 25-64 (weighted).", "tab_a5", col_widths=[1, 1.1, 1.1, 1.4, 1.4])
+rows = [["Survey year", "Mothers: effect (pp)", "SE", "p-value", "Fathers: effect (pp)", "SE", "p-value"]]
+for y in YEARS:
+    a_, b_ = u6w.loc[y], u6m.loc[y]
+    rows.append([y, lp(a_.Effect), f"{a_.SE * 100:.2f}", fp(a_.p).replace("p ", "").replace("= ", ""), lp(b_.Effect), f"{b_.SE * 100:.2f}", fp(b_.p).replace("p ", "").replace("= ", "")])
+B.table(rows, "Participation gap of parents with a child under 6 by survey year (LPM coefficients, percentage points).", "tab_a6", col_widths=[0.9, 1.2, 0.7, 0.9, 1.2, 0.7, 0.9], font_size=9)
+rows = [["Quantile", "Female coefficient (QR)", "SE", "Implied gap (%)"]]
+for r in QR.itertuples():
+    rows.append([f"{r.Quantile:.1f}", sgn(r.Female, 4), f"{r.SE:.4f}", f"{100 * (1 - 2.718281828 ** r.Female):.1f}"])
+B.table(rows, "Conditional quantile regressions: female coefficient on log hourly wage (S3 controls; 120,000-worker subsample).", "tab_a7", col_widths=[1, 1.8, 1, 1.4])
+rows = [["Income year", "Total gap", "Explained", "Unexplained", "Unexplained share"]]
+for r in OBY.itertuples():
+    rows.append([r[1], sgn(r.Gap, 4), sgn(r.Explained, 4), sgn(r.Unexplained, 4), pc(r.Unexplained / r.Gap, 0)])
+B.table(rows, "Oaxaca-Blinder decomposition (S3) by income year.", "tab_a8", col_widths=[1.1, 1.1, 1.1, 1.2, 1.4])
+rows = [["Income year", "Return, men", "Return, women", "Raw gap", "Adjusted gap (M3)"]]
+for iy in sorted(RY["Income year"].unique()):
+    g = RY[RY["Income year"] == iy].set_index("Group").Return
+    rows.append([iy, pc(g["Men"]), pc(g["Women"]), sgn(g["Raw gap"], 4), sgn(g["Adjusted gap (M3)"], 4)])
+B.table(rows, "Return to a year of schooling and gender wage gaps by income year.", "tab_a9", col_widths=[1.1, 1.1, 1.2, 1.1, 1.5])
 
 # ================================================================================================ Appendix B
 B.appendix = "B"
@@ -930,5 +956,5 @@ print("labels:", B.labels)
 print("pages:", doc.page, "| references:", len(c.order), "| uncited:", unused)
 starts = sorted(doc.chapter_pages)
 for page, lab, blank, kind in doc.page_log:
-    if blank > 0.15 and (page + 1) not in starts and page != doc.page and page > 1:
+    if blank > 0.08 and (page + 1) not in starts and page != doc.page and page > 1:
         print(f"  page {page} (label {lab}): {blank:.0%} blank, last={kind}")
