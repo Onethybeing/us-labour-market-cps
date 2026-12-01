@@ -37,7 +37,7 @@ for name, f in [("TNR", "times.ttf"), ("TNR-B", "timesbd.ttf"), ("TNR-I", "times
 addMapping("TNR", 0, 0, "TNR"); addMapping("TNR", 1, 0, "TNR-B"); addMapping("TNR", 0, 1, "TNR-I"); addMapping("TNR", 1, 1, "TNR-BI")
 
 PAGE_W, PAGE_H = 21.59 * cm, 27.94 * cm          # 8.5 x 11 in (guideline: 21.5 x 28 cm)
-M_LEFT, M_RIGHT, M_TOP, M_BOTTOM = 3.75 * cm, 2.5 * cm, 2.5 * cm, 2.5 * cm
+M_LEFT, M_RIGHT, M_TOP, M_BOTTOM = 3.0 * cm, 2.2 * cm, 2.2 * cm, 2.2 * cm   # compact layout
 FRAME_W = PAGE_W - M_LEFT - M_RIGHT
 FRAME_H = PAGE_H - M_TOP - M_BOTTOM
 INK = colors.HexColor("#111111")
@@ -45,22 +45,22 @@ RULE = colors.HexColor("#9a9a9a")
 HEAD_BG = colors.HexColor("#e9eef5")
 
 S = {
-    "body": ParagraphStyle("body", fontName="TNR", fontSize=12, leading=18, alignment=TA_JUSTIFY, spaceAfter=8, textColor=INK),
-    "bulletL": ParagraphStyle("bulletL", fontName="TNR", fontSize=12, leading=18, alignment=TA_LEFT, spaceAfter=4,
+    "body": ParagraphStyle("body", fontName="TNR", fontSize=11, leading=14.4, alignment=TA_JUSTIFY, spaceAfter=5, textColor=INK),
+    "bulletL": ParagraphStyle("bulletL", fontName="TNR", fontSize=11, leading=14.4, alignment=TA_LEFT, spaceAfter=3,
                               leftIndent=20, bulletIndent=6, textColor=INK, bulletFontName="TNR"),
-    "bullet": ParagraphStyle("bullet", fontName="TNR", fontSize=12, leading=18, alignment=TA_JUSTIFY, spaceAfter=4,
+    "bullet": ParagraphStyle("bullet", fontName="TNR", fontSize=11, leading=14.4, alignment=TA_JUSTIFY, spaceAfter=3,
                              leftIndent=20, bulletIndent=6, textColor=INK, bulletFontName="TNR"),
-    "chapno": ParagraphStyle("chapno", fontName="TNR-B", fontSize=14, leading=18, alignment=TA_LEFT, spaceAfter=6),
-    "chap": ParagraphStyle("chap", fontName="TNR-B", fontSize=14, leading=19, alignment=TA_LEFT, spaceAfter=16),
-    "h1": ParagraphStyle("h1", fontName="TNR-B", fontSize=13, leading=17, spaceBefore=10, spaceAfter=6),
-    "h2": ParagraphStyle("h2", fontName="TNR-BI", fontSize=12, leading=16, spaceBefore=8, spaceAfter=4),
-    "caption": ParagraphStyle("caption", fontName="TNR", fontSize=10.5, leading=13, alignment=TA_CENTER, spaceBefore=4, spaceAfter=10),
-    "tcaption": ParagraphStyle("tcaption", fontName="TNR", fontSize=10.5, leading=13, alignment=TA_CENTER, spaceAfter=5),
+    "chapno": ParagraphStyle("chapno", fontName="TNR-B", fontSize=13, leading=16, alignment=TA_LEFT, spaceBefore=4, spaceAfter=2),
+    "chap": ParagraphStyle("chap", fontName="TNR-B", fontSize=13, leading=17, alignment=TA_LEFT, spaceAfter=8),
+    "h1": ParagraphStyle("h1", fontName="TNR-B", fontSize=11.5, leading=14.5, spaceBefore=6, spaceAfter=3),
+    "h2": ParagraphStyle("h2", fontName="TNR-BI", fontSize=11, leading=14, spaceBefore=5, spaceAfter=2),
+    "caption": ParagraphStyle("caption", fontName="TNR", fontSize=9.5, leading=11.5, alignment=TA_CENTER, spaceBefore=2, spaceAfter=7),
+    "tcaption": ParagraphStyle("tcaption", fontName="TNR", fontSize=9.5, leading=11.5, alignment=TA_CENTER, spaceAfter=3),
     "cell": ParagraphStyle("cell", fontName="TNR", fontSize=9.5, leading=11.5, alignment=TA_LEFT),
     "cellc": ParagraphStyle("cellc", fontName="TNR", fontSize=9.5, leading=11.5, alignment=TA_CENTER),
     "cellh": ParagraphStyle("cellh", fontName="TNR-B", fontSize=9.5, leading=11.5, alignment=TA_CENTER),
-    "single": ParagraphStyle("single", fontName="TNR", fontSize=12, leading=15, alignment=TA_JUSTIFY, spaceAfter=7),
-    "ref": ParagraphStyle("ref", fontName="TNR", fontSize=10.5, leading=13, alignment=TA_LEFT, leftIndent=26,
+    "single": ParagraphStyle("single", fontName="TNR", fontSize=11, leading=14, alignment=TA_JUSTIFY, spaceAfter=6),
+    "ref": ParagraphStyle("ref", fontName="TNR", fontSize=9, leading=10.8, alignment=TA_LEFT, leftIndent=26,
                           firstLineIndent=-26, spaceAfter=4),
     "front_title": ParagraphStyle("front_title", fontName="TNR-B", fontSize=14, leading=18, alignment=TA_CENTER, spaceAfter=16),
     "center": ParagraphStyle("center", fontName="TNR", fontSize=12, leading=16, alignment=TA_CENTER),
@@ -227,8 +227,13 @@ class ReportDoc(BaseDocTemplate):
                     while j < len(flowables) and isinstance(flowables[j], (CondPageBreak, Heading, EqTable)):
                         j += 1
                     if j < len(flowables) and isinstance(flowables[j], BodyPara):
-                        run = flowables[i:j + 1]
-                        del flowables[i:j + 1]
+                        k = j + 1
+                        while k < len(flowables) and isinstance(flowables[k], EqTable):   # keep an equation with its sentence
+                            k += 1
+                            if k < len(flowables) and isinstance(flowables[k], BodyPara):
+                                k += 1
+                        run = flowables[i:k]
+                        del flowables[i:k]
                         flowables[0:0] = run
                         moved = len(run)
                 self.float_moves[id(f)] = moves + moved
@@ -264,7 +269,7 @@ class Builder:
 
     def chapter(self, title, numbered=True, newpage=True, start_arabic=False):
         from reportlab.platypus import PageBreak
-        self.story.append(PageBreak() if newpage else CondPageBreak(FRAME_H * 0.3))
+        self.story.append(PageBreak() if newpage else CondPageBreak(FRAME_H * 0.16))
         if start_arabic:
             self.story.append(SetNumbering("arabic"))
         if not numbered:
@@ -320,7 +325,7 @@ class Builder:
         w0, h0 = PILImage.open(path).size
         w = min(FRAME_W, w0 / 300 * 72) if native else FRAME_W * width
         h = w * h0 / w0
-        max_h = max_h or (FRAME_H * 0.92 if native else FRAME_H * 0.62)
+        max_h = max_h or (FRAME_H * 0.92 if native else FRAME_H * 0.36)
         if h > max_h:
             h = max_h; w = h * w0 / h0
         img = Image(path, width=w, height=h)
@@ -329,7 +334,7 @@ class Builder:
         self.story.append(FloatBlock([Spacer(1, 4), img, cap], kind="fig"))
         return no
 
-    def table(self, rows, caption, label, col_widths=None, header_rows=1, align=None, font_size=9.5, zebra=True):
+    def table(self, rows, caption, label, col_widths=None, header_rows=1, align=None, font_size=8.8, zebra=True):
         no = self.next_tab(label)
         cs = ParagraphStyle("c", parent=S["cell"], fontSize=font_size, leading=font_size + 2)
         cc = ParagraphStyle("cc", parent=S["cellc"], fontSize=font_size, leading=font_size + 2)
@@ -350,7 +355,7 @@ class Builder:
         st = [("LINEABOVE", (0, 0), (-1, 0), 0.9, INK), ("LINEBELOW", (0, header_rows - 1), (-1, header_rows - 1), 0.6, INK),
               ("LINEBELOW", (0, -1), (-1, -1), 0.9, INK), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
               ("BACKGROUND", (0, 0), (-1, header_rows - 1), HEAD_BG),
-              ("TOPPADDING", (0, 0), (-1, -1), 2.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+              ("TOPPADDING", (0, 0), (-1, -1), 1.6), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.6),
               ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4)]
         if zebra:
             for i in range(header_rows, len(rows)):
@@ -359,7 +364,7 @@ class Builder:
         t.setStyle(TableStyle(st))
         cap = Paragraph(f"<b>Table {no}.</b> {caption}", S["tcaption"])
         cap.toc = ("LOTEntry", 0, f"Table {no}&nbsp;&nbsp;{_short(caption)}", self._key())
-        self.story.append(FloatBlock([Spacer(1, 4), cap, t, Spacer(1, 10)], kind="tab"))
+        self.story.append(FloatBlock([Spacer(1, 2), cap, t, Spacer(1, 6)], kind="tab"))
         return no
 
     def equation(self, latex, label=None, size=13):

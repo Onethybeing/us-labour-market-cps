@@ -9,7 +9,8 @@ and Social Sciences, IIT Kharagpur.
 
 | Deliverable | File |
 |---|---|
-| Report (IIT KGP thesis format, PDF) | [report/CPS_Labour_Market_Report.pdf](report/CPS_Labour_Market_Report.pdf) |
+| Report (IIT KGP thesis format, 34 pages) | [report/CPS_Labour_Market_Report.pdf](report/CPS_Labour_Market_Report.pdf) |
+| Research paper (IEEE two-column, 6 pages) | [report/CPS_Labour_Market_Paper.pdf](report/CPS_Labour_Market_Paper.pdf) |
 | Executed analysis notebook (source of every number) | [notebooks/cps_labour_market_analysis.ipynb](notebooks/cps_labour_market_analysis.ipynb) |
 | Data-build notebook source | [kaggle/data/cps_data.py](kaggle/data/cps_data.py) |
 | Excel workbook with every result table | [results/CPS_Labour_Market_Results.xlsx](results/CPS_Labour_Market_Results.xlsx) |
@@ -84,7 +85,8 @@ results/
   model_output/         full model summaries
   results.json          key scalars used in the report text
   CPS_Labour_Market_Results.xlsx
-report/                 report PDF and its builder (build_report.py, layout.py, refs.py, check_refs.py)
+report/                 thesis-format report (build_report.py, layout.py) and IEEE-style paper (build_paper.py,
+                        paper_figures.py -> results/figures_paper), refs.py, check_refs.py, qa_check.py
 scripts/make_readme.py  writes this README from results.json
 ```
 
@@ -95,5 +97,6 @@ pip install -r requirements.txt
 python kaggle/data/make_data.py && kaggle kernels push -p kaggle/data        # data -> Kaggle output
 python kaggle/main/make_main.py full && kaggle kernels push -p kaggle/main    # analysis (about 52 min)
 bash kaggle/fetch_run.sh cps-labour-market-full                               # download results
-python report/build_report.py && python scripts/make_readme.py
+python report/build_report.py && python report/paper_figures.py && python report/build_paper.py
+python report/qa_check.py && python scripts/make_readme.py
 ```
