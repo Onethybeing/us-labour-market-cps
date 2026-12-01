@@ -1,0 +1,15 @@
+# analysis (Kaggle image versions are used for the runs; these pins reproduce them locally)
+pandas>=2.2
+numpy>=1.26
+statsmodels>=0.14
+scipy>=1.13
+scikit-learn>=1.5
+matplotlib>=3.9
+pyarrow>=16
+openpyxl>=3.1
+huggingface_hub>=0.24
+# report
+reportlab>=4.2
+pillow>=10
+# Kaggle CLI (to push the notebooks)
+kaggle>=1.6

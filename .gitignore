@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Kaggle downloads (full outputs live on Kaggle; curated copies are in results/ and notebooks/)
+kaggle/*/out/
+kaggle/runs/
+
+# Report build intermediates
+report/build_eq/
+
+# Office / OS temp files
+~$*
+*.tmp
+Thumbs.db
+
+# Agent working notes stay local
+CLAUDE.md
+AGENTS.md
+CONTEXT.md

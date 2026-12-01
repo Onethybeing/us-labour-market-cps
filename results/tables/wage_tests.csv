@@ -1,0 +1,3 @@
+Test,Statistic,p,Mean men,Mean women
+"Welch t-test, log wage men vs women",99.20750951663524,0.0,3.5073059410731,3.313975200118882
+"Mann-Whitney U, log wage (50,000 each)",1463000952.5,0.0,3.468021349026002,3.282473589631267

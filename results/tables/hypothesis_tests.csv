@@ -1,0 +1,10 @@
+Hypothesis,Statement,Test statistic,Estimate,p,Direction as expected,Supported at 5%
+H1,Women participate less than comparable men,Pooled probit AME of female,-0.12198897514608587,0.0,True,True
+H2a,Young children lower mothers' participation,"AME of children under 6, women",-0.08160599963846679,0.0,True,True
+H2b,Young children do not lower fathers' participation,"AME of children under 6, men",0.017920042633697696,1.0611270655199039e-22,True,True
+H3,A bachelor's degree raises participation for both sexes,AME of bachelor's (women; men in text),0.11342725146590085,0.0,True,True
+H4,Schooling has a positive return in wages,Mincer return per year (M2),0.10047675973437464,0.0,True,True
+H5,The experience-earnings profile is concave,pexp^2/100 coefficient (M2),-0.014925962187588232,4.578405336470159e-15,True,True
+H6,A gender wage gap remains after controls,Unexplained OB component (S3),0.16316294034325834,0.0,True,True
+H7,The unexplained gap is larger at the top (glass ceiling),"RIF unexplained, q90 minus q10",0.11593684403829824,1.3754343483838468e-54,True,True
+H8,Selection into work matters for women's wage equation,"Inverse Mills ratio, women",0.6229413884495376,0.0,True,True
