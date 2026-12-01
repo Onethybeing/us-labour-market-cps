@@ -889,7 +889,7 @@ for iy in sorted(RY["Income year"].unique()):
     g = RY[RY["Income year"] == iy].set_index("Group").Return
     rows.append([iy, pc(g["Men"]), pc(g["Women"]), sgn(g["Raw gap"], 4), sgn(g["Adjusted gap (M3)"], 4)])
 B.table(rows, "Return to a year of schooling and gender wage gaps by income year.", "tab_a9", col_widths=[1.1, 1.1, 1.2, 1.1, 1.5])
-B.figure(fig("fig07_correlation"), "Correlation matrix of the main variables, LFP sample.", "fig_corr", width=0.56, max_h=FRAME_H * 0.4)
+B.figure(fig("fig07_correlation"), "Correlation matrix of the main variables, LFP sample.", "fig_corr", width=0.6, max_h=FRAME_H * 0.235)
 
 # ================================================================================================ Appendix B
 B.appendix = "B"

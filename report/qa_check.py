@@ -74,3 +74,46 @@ def check(name, paper):
 check("CPS_Labour_Market_Report.pdf", paper=False)
 check("CPS_Labour_Market_Paper.pdf", paper=True)
 print("\nQA FAILURES:", fails)
+
+
+# ------------------------------------------------------------------ numeric consistency of the formulas (result tables)
+import pandas as pd
+TAB = os.path.join(os.path.dirname(HERE), "results", "tables")
+t = lambda n: pd.read_csv(os.path.join(TAB, n + ".csv"))
+problems = []
+ob = t("oaxaca_summary")
+for sp, g in ob.groupby("Specification"):             # eq. OB: gap = explained + unexplained
+    e = g.set_index("Component").Estimate
+    if abs(e["gap"] - e["explained"] - e["unexplained"]) > 1e-9:
+        problems.append(f"OB identity fails for {sp}")
+od = t("oaxaca_detailed")
+for sp, g in od.groupby("Specification"):             # detailed explained parts sum to the explained part
+    tot = ob[(ob.Specification == sp) & (ob.Component == "explained")].Estimate.iloc[0]
+    if abs(g["Explained contribution"].sum() - tot) > 1e-9:
+        problems.append(f"detailed OB does not sum for {sp}")
+ref = t("oaxaca_reference_sensitivity")
+if not all(abs(ref.Gap - ref.Explained - ref.Unexplained) < 1e-9):
+    problems.append("reference-sensitivity identity")
+rif = t("rif_oaxaca_quantiles")                          # eq. RIF decomposition: gap = explained + unexplained
+if not all(abs(rif.Gap - rif.Explained - rif.Unexplained) < 1e-9):
+    problems.append("RIF identity")
+oby = t("oaxaca_by_year")
+if not all(abs(oby.Gap - oby.Explained - oby.Unexplained) < 1e-9):
+    problems.append("OB-by-year identity")
+am = t("lfp_ame_all_models")                             # eq. AME: CI = AME +/- 1.96 SE, z = AME/SE
+d_ = am[am.Model != "lpm"]
+if not (all(abs(d_["CI low"] - (d_.AME - 1.96 * d_.SE)) < 1e-9) and all(abs(d_.z - d_.AME / d_.SE) < 1e-6)):
+    problems.append("AME CI / z inconsistent")
+hy = t("hypothesis_tests")                               # hypothesis flags agree with estimate signs and p-values
+for r in hy.itertuples():
+    if r.Hypothesis != "H2b" and bool(r[7]) != (bool(r[6]) and r.p < 0.05):
+        problems.append(f"hypothesis flag {r.Hypothesis}")
+R_ = R
+if abs(R_["raw_gap_log"] - R_["ob_gap"]) > 1e-9:       # raw gap in descriptives equals OB total gap
+    problems.append("raw gap differs from OB gap")
+if abs(R_["exp_peak_m2"] - (-R_["pexp_m2"] / (2 * R_["pexp2_m2"] / 100))) > 1e-9:   # Mincer: peak = -b2 / (2 b3)
+    problems.append("experience peak")
+he = t("heckman_two_step")
+print("\n=== formula / number consistency checks:", "all passed" if not problems else problems)
+print("checked: OB identity (3 specs, by year, 5 references), detailed-OB sums, RIF identity (5 quantiles), AME CIs and z,",
+      "hypothesis flags, raw gap = OB gap, Mincer experience peak")

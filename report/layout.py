@@ -213,27 +213,32 @@ class ReportDoc(BaseDocTemplate):
             moves = self.float_moves.get(id(f), 0)
             fr = self.frame
             avail = fr._y - fr._y1p
-            if moves < 16 and avail > 0.05 * FRAME_H and self._float_height(f, fr._aW) > avail:
+            if moves < 24 and avail > 0.04 * FRAME_H and self._float_height(f, fr._aW) > avail:
                 moved = 0
-                # (a) a following float of the other kind that fits moves ahead (numbering per kind is preserved)
-                if len(flowables) > 1 and isinstance(flowables[1], FloatBlock) and flowables[1].kind != f.kind                         and self._float_height(flowables[1], fr._aW) <= avail:
-                    flowables.insert(0, flowables.pop(1)); moved = 1
+                # (a) the first waiting float of the other kind moves ahead if it fits (numbering per kind is preserved)
+                for x in range(1, min(4, len(flowables))):
+                    if not isinstance(flowables[x], FloatBlock):
+                        break
+                    if flowables[x].kind != f.kind:
+                        if self._float_height(flowables[x], fr._aW) <= avail:
+                            flowables.insert(0, flowables.pop(x)); moved = 1
+                        break
                 if not moved:
-                    # (b) skip up to two waiting floats, then a run of [CondPageBreak | Heading]* ending in a BodyPara
-                    i = 1
-                    while i < len(flowables) and i <= 2 and isinstance(flowables[i], FloatBlock):
-                        i += 1
-                    j = i
-                    while j < len(flowables) and isinstance(flowables[j], (CondPageBreak, Heading, EqTable)):
-                        j += 1
+                    # (b) look past waiting floats, section headings and equations (never past a chapter start) for the next
+                    # body paragraph; move the non-float items ahead, keeping an equation with its sentence
+                    j, scanned = 1, []
+                    while j < len(flowables) and j <= 8 and isinstance(flowables[j], (FloatBlock, CondPageBreak, Heading, EqTable)):
+                        scanned.append(j); j += 1
                     if j < len(flowables) and isinstance(flowables[j], BodyPara):
                         k = j + 1
-                        while k < len(flowables) and isinstance(flowables[k], EqTable):   # keep an equation with its sentence
+                        while k < len(flowables) and isinstance(flowables[k], EqTable):
                             k += 1
                             if k < len(flowables) and isinstance(flowables[k], BodyPara):
                                 k += 1
-                        run = flowables[i:k]
-                        del flowables[i:k]
+                        take = [x for x in scanned if not isinstance(flowables[x], FloatBlock)] + list(range(j, k))
+                        run = [flowables[x] for x in take]
+                        for x in sorted(take, reverse=True):
+                            del flowables[x]
                         flowables[0:0] = run
                         moved = len(run)
                 self.float_moves[id(f)] = moves + moved
@@ -269,7 +274,7 @@ class Builder:
 
     def chapter(self, title, numbered=True, newpage=True, start_arabic=False):
         from reportlab.platypus import PageBreak
-        self.story.append(PageBreak() if newpage else CondPageBreak(FRAME_H * 0.16))
+        self.story.append(PageBreak() if newpage else CondPageBreak(FRAME_H * 0.12))
         if start_arabic:
             self.story.append(SetNumbering("arabic"))
         if not numbered:
