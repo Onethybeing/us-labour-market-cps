@@ -82,7 +82,7 @@ for nm, col, off in [("Men", MEN, 0.17), ("Women", WOMEN, -0.17)]:
     ax.errorbar(100 * t.AME, ys + off, xerr=[100 * (t.AME - t["CI low"]), 100 * (t["CI high"] - t.AME)], fmt="o", color=col, ms=3,
                 elinewidth=0.9, capsize=0, label=nm)
 ax.axvline(0, color=INK2, lw=0.6); ax.set_yticks(ys); ax.set_yticklabels([LAB[v] for v in SHOW])
-ax.set_xlabel("AME on participation (percentage points)"); ax.legend(loc="lower left")
+ax.set_xlabel("AME on participation (percentage points)"); ax.legend(loc="upper left")
 save(fig, "p04_lfp_ame")
 
 # 5 child-under-6 effect by year
@@ -154,3 +154,12 @@ ax.set_yticks(ys); ax.set_yticklabels([c.replace("Baseline (M3, weighted, state-
     for c in rob.Check])
 ax.set_xlabel("Female coef. x100 (95% CI)")
 save(fig, "p09_robustness")
+
+# 10 Oaxaca-Blinder decomposition by income year (used in the thesis report as Fig. 5.6)
+oby = T("oaxaca_by_year")
+fig, ax = plt.subplots(figsize=(W, 2.0))
+for cc, col in [("Gap", C1), ("Explained", C3), ("Unexplained", C2)]:
+    ax.plot(oby["Income year"], 100 * oby[cc], "-o", color=col, label=cc)
+ax.set_xticks(oby["Income year"]); ax.set_xlabel("Income year"); ax.set_ylabel("Log points x100")
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3)
+save(fig, "p10_oaxaca_year")

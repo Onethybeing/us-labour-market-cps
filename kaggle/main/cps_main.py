@@ -406,7 +406,7 @@ for k_, (nm, col, off) in enumerate([("Men", MEN, 0.17), ("Women", WOMEN, -0.17)
     ax.errorbar(100 * t_.AME, ys + off, xerr=[100 * (t_.AME - t_["CI low"]), 100 * (t_["CI high"] - t_.AME)], fmt="o", color=col,
                 ms=5.5, elinewidth=1.2, capsize=0, label=nm)
 ax.axvline(0, color=INK2, lw=0.8); ax.set_yticks(ys); ax.set_yticklabels([LABEL[v] for v in SHOW], fontsize=8.5)
-ax.set_xlabel("Average marginal effect on participation (percentage points)"); ax.legend(loc="lower left")
+ax.set_xlabel("Average marginal effect on participation (percentage points)"); ax.legend(loc="upper left")
 ax.set_title("Probit AMEs of participation, by sex (95% CI)"); savefig(fig, "fig08_lfp_ame")
 
 # Fig 9: ROC curves
@@ -656,7 +656,7 @@ savefig(fig, "fig12_oaxaca")
 fig, ax = plt.subplots(figsize=(6.4, 3.5))
 for c, col in [("Gap", C1), ("Explained", C3), ("Unexplained", C2)]:
     ax.plot(OBY["Income year"], 100 * OBY[c], "-o", color=col, label=c)
-ax.set_xlabel("Income year"); ax.set_ylabel("Log points x100"); ax.set_xticks(OBY["Income year"]); ax.legend(ncol=3, loc="upper center")
+ax.set_xlabel("Income year"); ax.set_ylabel("Log points x100"); ax.set_xticks(OBY["Income year"]); ax.legend(ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0))
 ax.set_ylim(bottom=min(0, 100 * OBY.Explained.min() - 2)); ax.set_title("Oaxaca-Blinder decomposition by income year (S3)")
 savefig(fig, "fig13_oaxaca_by_year")
 

@@ -46,6 +46,7 @@ HEAD_BG = colors.HexColor("#e9eef5")
 
 S = {
     "body": ParagraphStyle("body", fontName="TNR", fontSize=11, leading=14.4, alignment=TA_JUSTIFY, spaceAfter=5, textColor=INK),
+    "bodyL": ParagraphStyle("bodyL", fontName="TNR", fontSize=11, leading=14.4, alignment=TA_LEFT, spaceAfter=5, textColor=INK),
     "bulletL": ParagraphStyle("bulletL", fontName="TNR", fontSize=11, leading=14.4, alignment=TA_LEFT, spaceAfter=3,
                               leftIndent=20, bulletIndent=6, textColor=INK, bulletFontName="TNR"),
     "bullet": ParagraphStyle("bullet", fontName="TNR", fontSize=11, leading=14.4, alignment=TA_JUSTIFY, spaceAfter=3,
@@ -272,9 +273,9 @@ class Builder:
         for i, it in enumerate(items, 1):
             self.story.append(BodyPara(it, S[style], bulletText=f"{i}."))
 
-    def chapter(self, title, numbered=True, newpage=True, start_arabic=False):
+    def chapter(self, title, numbered=True, newpage=True, start_arabic=False, min_space=0.12):
         from reportlab.platypus import PageBreak
-        self.story.append(PageBreak() if newpage else CondPageBreak(FRAME_H * 0.12))
+        self.story.append(PageBreak() if newpage else CondPageBreak(FRAME_H * min_space))
         if start_arabic:
             self.story.append(SetNumbering("arabic"))
         if not numbered:
@@ -339,7 +340,7 @@ class Builder:
         self.story.append(FloatBlock([Spacer(1, 4), img, cap], kind="fig"))
         return no
 
-    def table(self, rows, caption, label, col_widths=None, header_rows=1, align=None, font_size=8.8, zebra=True):
+    def table(self, rows, caption, label, col_widths=None, header_rows=1, align=None, font_size=8.8, zebra=True, split=False):
         no = self.next_tab(label)
         cs = ParagraphStyle("c", parent=S["cell"], fontSize=font_size, leading=font_size + 2)
         cc = ParagraphStyle("cc", parent=S["cellc"], fontSize=font_size, leading=font_size + 2)
@@ -369,7 +370,11 @@ class Builder:
         t.setStyle(TableStyle(st))
         cap = Paragraph(f"<b>Table {no}.</b> {caption}", S["tcaption"])
         cap.toc = ("LOTEntry", 0, f"Table {no}&nbsp;&nbsp;{_short(caption)}", self._key())
-        self.story.append(FloatBlock([Spacer(1, 2), cap, t, Spacer(1, 6)], kind="tab"))
+        if split:   # long appendix table: may continue on the next page with its header repeated
+            pass
+            self.story += [CondPageBreak(56), Spacer(1, 2), cap, t, Spacer(1, 6)]
+        else:
+            self.story.append(FloatBlock([Spacer(1, 2), cap, t, Spacer(1, 6)], kind="tab"))
         return no
 
     def equation(self, latex, label=None, size=13):

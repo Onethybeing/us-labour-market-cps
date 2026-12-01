@@ -291,7 +291,7 @@ p("with logit and linear probability models (LPM) as checks. Regressors are age 
 eq(r"AME_d=\frac{\sum_i w_i[\Phi(x_i'\beta\mid d=1)-\Phi(x_i'\beta\mid d=0)]}{\sum_i w_i}", "ame")
 h2("Wages and selection")
 p("The Mincer equation for the log real hourly wage is")
-eq(r"\ln w_i=\beta_0+\beta_1 S_i+\beta_2 X_i+\beta_3 X_i^2+z_i'\delta+u_i", "mincer")
+eq(r"\ln w_i=\beta_0+\beta_1 S_i+\beta_2 X_i+\beta_3 X_i^2/100+z_i'\delta+u_i", "mincer")
 p("where S is years of schooling and X potential experience. Specifications M1-M4 add demographics, part-time work, "
   "occupation and industry, and state effects; standard errors are clustered by state. Because wages are observed only for "
   "workers, a Heckman " + c("heckman79") + " two-step model adds the inverse Mills ratio from a selection probit:")

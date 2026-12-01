@@ -183,15 +183,17 @@ st += [Spacer(1, 14), front_heading("ABSTRACT"), Paragraph(abstract, S["single"]
        Paragraph("<b>Keywords:</b> labour-force participation; probit; marginal effects; Mincer equation; returns to schooling; "
                  "Heckman selection; Oaxaca-Blinder decomposition; RIF regression; gender wage gap; Current Population Survey.",
                  S["single"])]
-toc_styles = [ParagraphStyle("toc0", fontName="TNR-B", fontSize=10.5, leading=12.4, leftIndent=0, firstLineIndent=0, spaceBefore=1),
-              ParagraphStyle("toc1", fontName="TNR", fontSize=10, leading=11.4, leftIndent=18),
-              ParagraphStyle("toc2", fontName="TNR", fontSize=9.5, leading=11, leftIndent=40)]
-toc = ListOf("TOCEntry", levelStyles=toc_styles, dotsMinLevel=0)
-lof = ListOf("LOFEntry", levelStyles=[ParagraphStyle("lof", fontName="TNR", fontSize=9.8, leading=11.6, leftIndent=0)], dotsMinLevel=0)
-lot = ListOf("LOTEntry", levelStyles=[ParagraphStyle("lot", fontName="TNR", fontSize=9.8, leading=11.6, leftIndent=0)], dotsMinLevel=0)
+toc_styles = [ParagraphStyle("toc0", fontName="TNR-B", fontSize=10.2, leading=11.4, leftIndent=0, firstLineIndent=0, spaceBefore=1),
+              ParagraphStyle("toc1", fontName="TNR", fontSize=9.6, leading=10.2, leftIndent=18),
+              ParagraphStyle("toc2", fontName="TNR", fontSize=9.5, leading=10, leftIndent=40)]
+TOCPAD = TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                     ("TOPPADDING", (0, 0), (-1, -1), 0.4), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.4)])
+toc = ListOf("TOCEntry", levelStyles=toc_styles, dotsMinLevel=0, tableStyle=TOCPAD)
+lof = ListOf("LOFEntry", levelStyles=[ParagraphStyle("lof", fontName="TNR", fontSize=9.8, leading=11.6, leftIndent=0)], dotsMinLevel=0, tableStyle=TOCPAD)
+lot = ListOf("LOTEntry", levelStyles=[ParagraphStyle("lot", fontName="TNR", fontSize=9.8, leading=11.6, leftIndent=0)], dotsMinLevel=0, tableStyle=TOCPAD)
 st += [PageBreak(), Paragraph("CONTENTS", S["front_title"]), toc]
 st += [PageBreak(), front_heading("LIST OF FIGURES"), lof]
-st += [CondPageBreak(FRAME_H * 0.25), front_heading("LIST OF TABLES"), lot]
+st += [CondPageBreak(FRAME_H * 0.25), Spacer(1, 10), front_heading("LIST OF TABLES"), lot]
 abbr = [("AME", "Average marginal effect"), ("ASEC", "Annual Social and Economic Supplement (March CPS)"),
         ("AUC", "Area under the ROC curve"), ("BLS", "U.S. Bureau of Labor Statistics"), ("CI", "Confidence interval"),
         ("CPI-U", "Consumer Price Index for All Urban Consumers"), ("CPS", "Current Population Survey"),
@@ -257,7 +259,7 @@ B.p("Following theory and earlier evidence (Chapter 2), we test nine hypotheses.
     "by the literature and tested at the 5% level.")
 rows = [["Hypothesis", "Statement", "Test"]]
 for h, r in HYP.iterrows():
-    rows.append([h, r["Statement"], r["Test statistic"]])
+    rows.append([h, r["Statement"], r["Test statistic"].replace("pexp^2/100", "Experience²/100")])
 B.table(rows, "Hypotheses tested in this report.", "tab_hyp", col_widths=[0.7, 3.2, 2.6], align=["C", "L", "L"])
 B.section("Contributions and organisation")
 B.p("The report makes three contributions at the level of a course project. (i) It builds a reproducible pipeline from the "
@@ -471,8 +473,8 @@ B.p("For age, which enters with a square, the derivative includes both terms. St
     "survey year.")
 B.section("Mincer wage equations")
 B.p("The basic Mincer equation for the log real hourly wage of worker i is")
-B.equation(r"\ln w_i=\beta_0+\beta_1 S_i+\beta_2 X_i+\beta_3 X_i^2+z_i'\delta+u_i", "eq_mincer")
-B.p("where S is years of schooling, X potential experience and z further controls. We estimate four nested specifications: "
+B.equation(r"\ln w_i=\beta_0+\beta_1 S_i+\beta_2 X_i+\beta_3 X_i^2/100+z_i'\delta+u_i", "eq_mincer")
+B.p("where S is years of schooling, X potential experience (its square is divided by 100, so β<sub>3</sub> is the coefficient reported as Experience² / 100) and z further controls. We estimate four nested specifications: "
     "M1 with schooling, experience and year dummies; M2 adding the female dummy and demographic controls (race, marital "
     "status, children, nativity, metro, region); M3 adding part-time work and occupation and industry dummies; and M4 "
     "replacing regions by state fixed effects. Models are estimated by WLS with standard errors clustered by state. A version "
@@ -583,7 +585,7 @@ B.p(f"All models are jointly highly significant. The AUC of {f3(fit('Women', 'pr
     "perfect calibration, which is expected with tens of thousands of observations where even tiny deviations are "
     "significant. Specificity is low because most people participate, so a 0.5 cut-off classifies almost everyone as "
     "participating.")
-B.figure(fig("fig08_lfp_ame"), "Probit average marginal effects on participation for men and women with 95% confidence intervals.", "fig_ame", width=0.82, max_h=FRAME_H * 0.5)
+B.figure(os.path.join(RES, "figures_paper", "p04_lfp_ame.png"), "Probit average marginal effects on participation for men and women with 95% confidence intervals.", "fig_ame", width=0.6, max_h=FRAME_H * 0.46)
 B.figure(fig("fig09_roc"), "ROC curves of the probit participation models.", "fig_roc", width=0.42)
 B.section("Young children and participation across the pandemic")
 w19, w21, wl = u6w.loc[Y0, "Effect"], u6w.loc[2021, "Effect"], u6w.loc[Y1, "Effect"]
@@ -716,7 +718,7 @@ B.p(f"The unexplained share is not sensitive to the choice of reference coeffici
     f"separately (Figure 5.6), the total gap ranges from {lp(OBY.Gap.min())} to {lp(OBY.Gap.max())} log points and the "
     f"unexplained part from {lp(OBY.Unexplained.min())} to {lp(OBY.Unexplained.max())}.")
 B.table(rows, "Sensitivity of the S3 decomposition to the reference coefficients.", "tab_obref", col_widths=[2.6, 1.2, 1.2, 1.3])
-B.figure(fig("fig13_oaxaca_by_year"), "Oaxaca-Blinder decomposition (S3) by income year.", "fig_oby", width=0.8)
+B.figure(os.path.join(RES, "figures_paper", "p10_oaxaca_year.png"), "Oaxaca-Blinder decomposition (S3) by income year.", "fig_oby", width=0.62)
 B.section("The gap across the wage distribution")
 rows = [["Quantile", "Gap", "Explained", "Unexplained"]]
 for r in RIF.itertuples():
@@ -733,14 +735,14 @@ B.p(f"The raw gap widens from {lp(R['rif_gap_q10'])} log points at the 10th perc
     f"median and {sgn(R['qr_female_q90'])} at the 90th (OLS: {sgn(R['qr_female_ols'])}). This is the glass-ceiling pattern "
     "found by Albrecht et al. " + c("albrecht") + ": women's pay disadvantage relative to similar men is largest among the "
     "highest earners.")
-B.figure(fig("fig14_distribution"), "Left: RIF decomposition of the gender gap across quantiles. Right: female coefficient from conditional quantile regressions with 95% CI, and OLS.", "fig_dist")
+B.figure(fig("fig14_distribution"), "Left: RIF decomposition of the gender gap across quantiles. Right: female coefficient from conditional quantile regressions with 95% CI, and OLS.", "fig_dist", max_h=FRAME_H * 0.215)
 B.section("Robustness checks")
 rows = [["Check", "Female coefficient", "SE", "N"]]
 for chk, r in ROB.iterrows():
     rows.append([chk, f"{sgn(r['Female coef'], 4)}", f"{r.SE:.4f}", n0(r.N)])
 B.p("Table 5.10 and Figure 5.8 show the adjusted gender gap (the female coefficient of M3) under eleven alternative "
     "choices.")
-B.table(rows, "Robustness of the adjusted gender wage gap (female coefficient in M3).", "tab_rob", col_widths=[3.4, 1.3, 1, 1.1])
+B.table(rows, "Robustness of the adjusted gender wage gap (female coefficient in M3).", "tab_rob", col_widths=[3.4, 1.3, 1, 1.1], font_size=8)
 B.p(f"The adjusted gap is negative and highly significant in every case, ranging from {sgn(R['rob_female_max'])} to "
     f"{sgn(R['rob_female_min'])}. Dropping imputed records "
     f"{'widens' if ROB.loc['Drop imputed earnings/hours', 'Female coef'] < ROB.iloc[0]['Female coef'] else 'narrows'} the gap "
@@ -760,7 +762,7 @@ B.section("Summary of hypothesis tests")
 rows = [["Hypothesis", "Estimate", "p-value", "Result"]]
 for h, r in HYP.iterrows():
     rows.append([f"{h}: {r['Statement']}", sgn(r.Estimate, 4), fp(r.p).replace("p ", "").replace("= ", ""), "Supported" if r["Supported at 5%"] else "Not supported"])
-B.table(rows, "Summary of hypothesis tests (5% level).", "tab_hypres", col_widths=[3.6, 1, 1, 1.1], align=["L", "C", "C", "C"])
+B.table(rows, "Summary of hypothesis tests (5% level).", "tab_hypres", col_widths=[3.6, 1, 1, 1.1], align=["L", "C", "C", "C"], font_size=7.6, zebra=False)
 B.p(("All nine hypotheses are" if nsup == 9 else f"{WORDS[nsup]} of the nine hypotheses are") + " supported at the 5% level (Table 5.11)."
     + ("" if nsup == 9 else " Hypotheses " + ", ".join(h for h in HYP.index if not sup(h)) + " are not supported."))
 
@@ -827,7 +829,7 @@ B.numbered([
     "linearity of the Oaxaca-Blinder framework."])
 
 # ================================================================================================ References
-B.chapter("References", numbered=False, newpage=False)
+B.chapter("References", numbered=False, newpage=False, min_space=0.07)
 for i, k in enumerate(c.order, 1):
     B.story.append(Paragraph(f"[{i}] {REFS[k]}", S["ref"]))
 unused = sorted(set(REFS) - set(c.order))
@@ -848,17 +850,17 @@ for v in SHOW:
         for m in ("logit", "lpm"):
             a = ame(sx, v, m); row.append(f"{sgn(a.AME)}{stars(a.p)}")
     rows.append(row)
-B.table(rows, "Logit AMEs and LPM coefficients for participation.", "tab_a1", col_widths=[2.6, 1, 1, 1, 1], font_size=8)
+B.table(rows, "Logit AMEs and LPM coefficients for participation.", "tab_a1", col_widths=[2.6, 1, 1, 1, 1], font_size=8, split=True)
 rows = [["Sex", "Model / sample", "Kids &lt;6", "Kids 6-17", "Married", "BA", "Adv.", "&lt; HS", "Disab."]]
 for r in rl.itertuples():
     rows.append([r.Sex, r.Check] + [sgn(x) for x in (r.kids_u6, r.kids_6_17, r.married, r.ba, r.adv, r.lt_hs, r.disabled)])
 B.table(rows, "Participation effects of key variables across models and samples (BA = bachelor's degree, Adv. = advanced degree, &lt; HS = less than high school, Disab. = disability).", "tab_a2",
-        col_widths=[0.65, 2.25, 0.75, 0.8, 0.75, 0.7, 0.7, 0.7, 0.7], font_size=8.2)
+        col_widths=[0.65, 2.25, 0.75, 0.8, 0.75, 0.7, 0.7, 0.7, 0.7], font_size=8.2, split=True)
 ed = T["wage_educ_dummies"]
 rows = [["Variable", "Coefficient", "SE", "p-value"]]
 for r in ed.itertuples():
     rows.append([{"const": "Constant"}.get(r.Variable, LABEL.get(r.Variable, r.Variable)), sgn(r.Coef, 4), f"{r.SE:.4f}", fp(r.p).replace("p ", "").replace("= ", "")])
-B.table(rows, "Wage equation with education dummies (base: high-school graduate; demographic and year controls included).", "tab_a3", col_widths=[2.6, 1.2, 1, 1])
+B.table(rows, "Wage equation with education dummies (base: high-school graduate; demographic and year controls included).", "tab_a3", col_widths=[2.6, 1.2, 1, 1], split=True)
 vif = T["vif_lfp"]
 vv = [[LABEL.get(r.Variable, r.Variable), f2(r.VIF)] for r in vif.itertuples()]
 half = (len(vv) + 1) // 2
@@ -866,48 +868,45 @@ rows = [["Variable", "VIF", "Variable", "VIF"]]
 for i in range(half):
     right = vv[half + i] if half + i < len(vv) else ["", ""]
     rows.append(vv[i] + right)
-B.table(rows, "Variance inflation factors, women's participation model.", "tab_a4", col_widths=[2.4, 0.7, 2.4, 0.7], align=["L", "C", "L", "C"])
+B.table(rows, "Variance inflation factors, women's participation model.", "tab_a4", col_widths=[2.4, 0.7, 2.4, 0.7], align=["L", "C", "L", "C"], split=True)
+B.figure(fig("fig07_correlation"), "Correlation matrix of the main variables, LFP sample.", "fig_corr", width=0.72, max_h=FRAME_H * 0.46)
 rows = [["Survey year", "LFP men", "LFP women", "Unemployment men", "Unemployment women"]]
 for y in YEARS:
     rows.append([y, pc(ly(0, y)), pc(ly(1, y)), pc(uy(0, y)), pc(uy(1, y))])
-B.table(rows, "Labour-force participation and unemployment rate by survey year and sex, ages 25-64 (weighted).", "tab_a5", col_widths=[1, 1.1, 1.1, 1.4, 1.4])
+B.table(rows, "Labour-force participation and unemployment rate by survey year and sex, ages 25-64 (weighted).", "tab_a5", col_widths=[1, 1.1, 1.1, 1.4, 1.4], split=True)
 rows = [["Survey year", "Mothers: effect (pp)", "SE", "p-value", "Fathers: effect (pp)", "SE", "p-value"]]
 for y in YEARS:
     a_, b_ = u6w.loc[y], u6m.loc[y]
     rows.append([y, lp(a_.Effect), f"{a_.SE * 100:.2f}", fp(a_.p).replace("p ", "").replace("= ", ""), lp(b_.Effect), f"{b_.SE * 100:.2f}", fp(b_.p).replace("p ", "").replace("= ", "")])
-B.table(rows, "Participation gap of parents with a child under 6 by survey year (LPM coefficients, percentage points).", "tab_a6", col_widths=[0.9, 1.2, 0.7, 0.9, 1.2, 0.7, 0.9], font_size=9)
+B.table(rows, "Participation gap of parents with a child under 6 by survey year (LPM coefficients, percentage points).", "tab_a6", col_widths=[0.9, 1.2, 0.7, 0.9, 1.2, 0.7, 0.9], font_size=9, split=True)
 rows = [["Quantile", "Female coefficient (QR)", "SE", "Implied gap (%)"]]
 for r in QR.itertuples():
     rows.append([f"{r.Quantile:.1f}", sgn(r.Female, 4), f"{r.SE:.4f}", f"{100 * (1 - 2.718281828 ** r.Female):.1f}"])
-B.table(rows, "Conditional quantile regressions: female coefficient on log hourly wage (S3 controls; 120,000-worker subsample).", "tab_a7", col_widths=[1, 1.8, 1, 1.4])
+B.table(rows, "Conditional quantile regressions: female coefficient on log hourly wage (S3 controls; 120,000-worker subsample).", "tab_a7", col_widths=[1, 1.8, 1, 1.4], split=True)
 rows = [["Income year", "Total gap", "Explained", "Unexplained", "Unexplained share"]]
 for r in OBY.itertuples():
     rows.append([r[1], sgn(r.Gap, 4), sgn(r.Explained, 4), sgn(r.Unexplained, 4), pc(r.Unexplained / r.Gap, 0)])
-B.table(rows, "Oaxaca-Blinder decomposition (S3) by income year.", "tab_a8", col_widths=[1.1, 1.1, 1.1, 1.2, 1.4])
+B.table(rows, "Oaxaca-Blinder decomposition (S3) by income year.", "tab_a8", col_widths=[1.1, 1.1, 1.1, 1.2, 1.4], split=True)
 rows = [["Income year", "Return, men", "Return, women", "Raw gap", "Adjusted gap (M3)"]]
 for iy in sorted(RY["Income year"].unique()):
     g = RY[RY["Income year"] == iy].set_index("Group").Return
     rows.append([iy, pc(g["Men"]), pc(g["Women"]), sgn(g["Raw gap"], 4), sgn(g["Adjusted gap (M3)"], 4)])
-B.table(rows, "Return to a year of schooling and gender wage gaps by income year.", "tab_a9", col_widths=[1.1, 1.1, 1.2, 1.1, 1.5])
-B.figure(fig("fig07_correlation"), "Correlation matrix of the main variables, LFP sample.", "fig_corr", width=0.6, max_h=FRAME_H * 0.235)
+B.table(rows, "Return to a year of schooling and gender wage gaps by income year.", "tab_a9", col_widths=[1.1, 1.1, 1.2, 1.1, 1.5], split=True)
 
 # ================================================================================================ Appendix B
 B.appendix = "B"
 B.chapter("Appendix B: Data Storage and Reproducibility", numbered=False, newpage=False)
-B.p(f"All code, notebooks and results are in the repository <font color='#1f5fbf'>{REPO_URL}</font> " + c("repo") + ". The raw data "
-    "are not stored in the repository or on any personal computer: they live as the versioned output of the Kaggle notebook "
-    "that downloads them from the Census Bureau (Table B.1).")
+B.p(f"All code, notebooks and results are in the repository <font color='#1f5fbf'>{REPO_URL}</font> " + c("repo") + ". The raw "
+    "data are stored only as the versioned output of the Kaggle data notebook (Table B.1); the README lists the commands "
+    "that reproduce every step.", "bodyL")
 B.table([["Path / resource", "Content"],
-         ["kaggle/data/cps_data.py", "downloads ASEC 2019-2026 from census.gov, builds the person extract and CPI table (Kaggle notebook cps-asec-data-build)"],
-         ["Kaggle output of cps-asec-data-build", "raw/ (original Census zips, 1.2 GB) and processed/ (Parquet extract, CPI, record counts)"],
-         ["kaggle/main/cps_main.py", "the analysis notebook source (Kaggle notebook cps-labour-market-full); produces every table and figure"],
-         ["notebooks/", "the executed analysis notebook with all outputs"],
-         ["results/", "tables (CSV), figures (PNG), model summaries, results.json and an Excel workbook"],
-         ["report/", "this report and its builder (build_report.py, layout.py, refs.py)"]],
-        "Repository structure and data storage.", "tab_repo", col_widths=[2.2, 4.4], align=["L", "L"])
-B.p("To reproduce, push the two notebooks (<font face='Mono' size='9'>kaggle/data</font>, then "
-    "<font face='Mono' size='9'>kaggle/main</font>), copy the output into results/ and run "
-    "<font face='Mono' size='9'>python report/build_report.py</font>; the README lists the exact commands.")
+         ["kaggle/data/cps_data.py", "downloads ASEC 2019-2026 from census.gov; builds the extract and CPI table"],
+         ["Kaggle output (cps-asec-data-build)", "raw/ Census zips (1.2 GB) and processed/ Parquet extract"],
+         ["kaggle/main/cps_main.py", "analysis notebook source; produces every table and figure"],
+         ["notebooks/", "executed analysis notebook with all outputs"],
+         ["results/", "tables (CSV), figures, model summaries, results.json, Excel workbook"],
+         ["report/", "report and paper builders, references and the QA script"]],
+        "Repository structure and data storage.", "tab_repo", col_widths=[2.3, 4.3], align=["L", "L"], font_size=7.4, zebra=False, split=True)
 
 # ================================================================================================ build
 _cmap = __import__("reportlab.pdfbase.pdfmetrics", fromlist=["x"]).getFont("TNR").face.charToGlyph
@@ -928,6 +927,8 @@ seeded = {}
 if os.path.exists(LABELS_FILE):
     seeded = {int(k): v for k, v in json.load(open(LABELS_FILE)).items()}
     _lay.PAGE_LABELS.update(seeded)
+while B.story and isinstance(B.story[-1], Spacer):   # a trailing spacer must not open an empty last page
+    B.story.pop()
 doc.multiBuild(B.story)
 final = dict(_lay.PAGE_LABELS)
 json.dump(final, open(LABELS_FILE, "w"))

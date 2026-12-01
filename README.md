@@ -9,7 +9,7 @@ and Social Sciences, IIT Kharagpur.
 
 | Deliverable | File |
 |---|---|
-| Report (IIT KGP thesis format, 34 pages) | [report/CPS_Labour_Market_Report.pdf](report/CPS_Labour_Market_Report.pdf) |
+| Report (IIT KGP thesis format, 32 pages) | [report/CPS_Labour_Market_Report.pdf](report/CPS_Labour_Market_Report.pdf) |
 | Research paper (IEEE two-column, 6 pages) | [report/CPS_Labour_Market_Paper.pdf](report/CPS_Labour_Market_Paper.pdf) |
 | Executed analysis notebook (source of every number) | [notebooks/cps_labour_market_analysis.ipynb](notebooks/cps_labour_market_analysis.ipynb) |
 | Data-build notebook source | [kaggle/data/cps_data.py](kaggle/data/cps_data.py) |
